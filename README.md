@@ -4,7 +4,7 @@
 
 ## Download and install
 
-**[Download the ready-to-use Chrome extension](https://github.com/notharshagithub/progress-tracker/raw/main/downloads/progress-tracker-1.4.0.zip)**
+**[Download the ready-to-use Chrome extension](https://raw.githubusercontent.com/notharshagithub/progress-tracker/main/downloads/progress-tracker-1.4.0.zip)**
 
 You need Chrome 116 or later. The ZIP already contains the built extension.
 
@@ -39,7 +39,7 @@ You need Git and Node.js 22.12 or later.
 ```sh
 git clone https://github.com/notharshagithub/progress-tracker.git
 cd progress-tracker
-npm install
+npm ci
 npm run typecheck
 npm test
 npm run build
