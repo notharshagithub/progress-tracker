@@ -15,18 +15,20 @@ const css = `
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 button { border: 0; cursor: pointer; font: 650 12px/1.25 system-ui, sans-serif; }
-button:focus-visible { outline: 2px solid #638cff; outline-offset: 3px; }
-.bar { display: flex; align-items: stretch; background: #182336; color: white; border: 1px solid #405476; border-radius: 11px; box-shadow: 0 6px 22px #1823363d; }
+button:disabled { opacity: .65; cursor: wait; }
+button:focus-visible { outline: 2px solid #d9ff60; outline-offset: 3px; }
+.bar { display: flex; align-items: stretch; background: #0c1222; color: white; border: 1px solid #35446a; border-radius: 11px; box-shadow: 0 6px 22px #0c12223d; }
 .bar button { color: inherit; background: transparent; padding: 9px 11px; }
-.bar button:hover { background: #2d4161; }
-.save { border-radius: 10px 0 0 10px; }
-.bar .menu-toggle { border-left: 1px solid #43536d; border-radius: 0 10px 10px 0; touch-action: none; }
-.menu,.message { position: absolute; right: 0; bottom: calc(100% + 7px); color: #f2f5fc; background: #182336; border: 1px solid #405476; box-shadow: 0 6px 22px #1823363d; border-radius: 10px; }
+.bar button:hover { background: #18233c; }
+.bar .save { border-radius: 10px 0 0 10px; color: #0c1400; background: #d9ff60; font-weight: 760; }
+.bar .save:hover { background: #b6e62a; }
+.bar .menu-toggle { border-left: 1px solid #35446a; border-radius: 0 10px 10px 0; touch-action: none; }
+.menu,.message { position: absolute; right: 0; bottom: calc(100% + 7px); color: #f1f4ff; background: #0c1222; border: 1px solid #35446a; box-shadow: 0 6px 22px #0c12223d; border-radius: 10px; }
 :host(.opens-down) .menu, :host(.opens-down) .message { top: calc(100% + 7px); bottom: auto; }
 :host(.opens-right) .menu, :host(.opens-right) .message { left: 0; right: auto; }
 .menu { width: 172px; padding: 4px; display: grid; }
 .menu button { color: inherit; background: transparent; border-radius: 7px; text-align: left; padding: 8px; }
-.menu button:hover { background: #2d4161; }
+.menu button:hover { background: #18233c; }
 .message { display: flex; align-items: center; padding: 6px 6px 6px 9px; width: max-content; max-width: min(224px, 85vw); font: 12px/1.35 system-ui, sans-serif; gap: 5px; }
 .message button { background: transparent; color: inherit; padding: 4px; font-size: 16px; }
 `;

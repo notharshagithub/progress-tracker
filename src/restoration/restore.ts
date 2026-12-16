@@ -52,7 +52,7 @@ function showTarget(target: HTMLElement, approximate: boolean) {
     const top = parent.scrollTop + targetRect.top - parentRect.top - (parent.clientHeight - targetRect.height) / 2;
     parent.scrollTo({ top, behavior: 'instant' });
   }
-  target.animate([{ outline: '3px solid #c99a1a', outlineOffset: '4px' }, { outline: '3px solid transparent', outlineOffset: '4px' }], { duration: 2700 });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) target.animate([{ outline: '3px solid #769300', outlineOffset: '4px' }, { outline: '3px solid transparent', outlineOffset: '4px' }], { duration: 2700 });
   indicator(approximate ? 'Closest saved passage restored' : 'You stopped here');
 }
 
@@ -127,7 +127,7 @@ function indicator(text: string, duration = 4200, top = 18) {
   const status = document.createElement('div');
   status.setAttribute('role', 'status');
   status.textContent = text;
-  status.style.cssText = 'background:#221f35;color:white;padding:10px 14px;border-radius:12px;font:13px system-ui;max-width:min(420px,75vw);max-height:28vh;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere';
+  status.style.cssText = 'background:#0c1222;color:#f1f4ff;border:1px solid #35446a;padding:10px 14px;border-radius:12px;font:13px system-ui;max-width:min(420px,75vw);max-height:28vh;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere';
   shadow.append(status);
   document.documentElement.append(host);
   setTimeout(() => host.remove(), duration);

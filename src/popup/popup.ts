@@ -67,6 +67,7 @@ const initials = { chatgpt: 'AI', leetcode: 'LC', youtube: 'YT', other: '' };
 
 function makeCard(row: Checkpoint) {
   const article = element('article', 'card');
+  article.dataset.site = row.site;
   const header = element('div', 'card-head');
   const identity = element('div', 'card-identity');
   const updated = formatter.format(-Math.floor(Math.max(0, Date.now() - row.updatedAt) / 86400000), 'day');
@@ -82,7 +83,16 @@ function makeCard(row: Checkpoint) {
     ? `Stopped at ${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`
     : row.anchor.heading || row.anchor.exact;
   if (position) article.append(element('p', 'excerpt', position.slice(0, 145)));
-  if (row.notes) article.append(element('p', 'card-note', row.notes));
+  if (row.notes) {
+    const note = element('p', 'card-note', row.notes);
+    if (row.notes.length > 180 || row.notes.split('\n').length > 3) {
+      const disclosure = element('details', 'note-disclosure');
+      disclosure.append(element('summary', '', 'Read note'), note);
+      article.append(disclosure);
+    } else {
+      article.append(note);
+    }
+  }
   const percent = Math.max(0, Math.min(100, Math.round(duration > 0 ? 100 * seconds / duration : row.scrollPercent)));
   const meter = element('progress');
   meter.max = 100;
@@ -147,7 +157,7 @@ function draw() {
   get('empty-title').textContent = filtered ? 'No matching checkpoints' :
     status === 'completed' ? 'No completed checkpoints' : status === 'archived' ? 'No archived checkpoints' : 'Nothing saved yet';
   get('empty-description').textContent = filtered ? 'Try a different search or website.' :
-    status === 'in-progress' ? 'Save a page to pick up where you left off.' : '';
+    status === 'in-progress' ? 'Add a website, then save your place from the toolbar or the page.' : '';
 }
 
 async function refresh() {
@@ -254,6 +264,8 @@ async function refreshSite() {
   const enabled = (await enabledSites()).includes(host);
   currentSite = { host, enabled, tabId: tab.id };
   get('site-access-label').textContent = host;
+  get('site-access-state').textContent = enabled ? 'Saving enabled' : 'Enable saving for this site';
+  siteAccess.dataset.enabled = String(enabled);
   siteToggle.textContent = enabled ? 'Remove website' : 'Add website';
 }
 

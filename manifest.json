@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Resume My Work",
-  "version": "1.4.0",
+  "version": "1.5.2",
   "description": "Save local checkpoints for unfinished browser work and return to the exact place later.",
   "permissions": [
     "storage",

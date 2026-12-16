@@ -8,7 +8,7 @@ Checkpoints live in your Chrome profile. The extension starts with an empty list
 
 ## Download and install
 
-**[Download the ready-to-use extension (v1.4.0 ZIP)](https://raw.githubusercontent.com/notharshagithub/progress-tracker/main/downloads/progress-tracker-1.4.0.zip)**
+**[Download the ready-to-use extension (v1.5.2 ZIP)](https://raw.githubusercontent.com/notharshagithub/progress-tracker/main/downloads/progress-tracker-1.5.2.zip)**
 
 You need **Chrome 116 or later**. This ZIP contains the built extension, so you can install it without Git or Node.js.
 
