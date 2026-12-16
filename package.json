@@ -1,0 +1,20 @@
+{
+  "name": "resume-my-work",
+  "version": "1.4.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/unit-check.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.1.43",
+    "@types/node": "22.20.7",
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

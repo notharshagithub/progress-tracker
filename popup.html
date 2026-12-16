@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Resume My Work</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard">
+  <div class="app">
+    <header class="app-header">
+      <div class="brand"><img src="icons/icon48.png" alt="" width="32" height="32"><h1>Resume My Work</h1></div>
+      <div class="header-actions">
+        <button id="side-panel" class="icon-button" title="Open side panel" aria-label="Open side panel">▥</button>
+        <button id="settings" class="icon-button" title="Settings" aria-label="Settings">⚙</button>
+      </div>
+    </header>
+    <main>
+      <section class="overview">
+        <div><h2>Your checkpoints</h2><p id="count">0 unfinished</p></div>
+        <button id="save-current" class="primary"><span aria-hidden="true">＋</span> Save page</button>
+      </section>
+      <div id="site-access" class="site-access" hidden>
+        <span id="site-access-label"></span>
+        <button id="site-access-toggle">Add website</button>
+      </div>
+      <div id="feedback" class="feedback" hidden>
+        <div id="feedback-text" role="status" aria-live="polite"></div>
+        <button id="feedback-action" class="text-button" hidden>Undo</button>
+        <button id="feedback-close" class="icon-button" aria-label="Dismiss message">×</button>
+      </div>
+      <div class="controls">
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="Search checkpoints" placeholder="Search checkpoints"></label>
+        <select id="sort" aria-label="Sort checkpoints">
+          <option value="recent">Most recent</option><option value="oldest">Oldest saved</option><option value="website">Website</option>
+        </select>
+      </div>
+      <nav class="views" aria-label="Checkpoint status">
+        <button data-filter="all" aria-pressed="true">Unfinished</button>
+        <button data-filter="completed" aria-pressed="false">Completed</button>
+        <button data-filter="archived" aria-pressed="false">Archived</button>
+      </nav>
+      <div class="category"><label for="site">Website</label>
+        <select id="site"><option value="all">All websites</option><option value="chatgpt">ChatGPT</option><option value="leetcode">LeetCode</option><option value="youtube">YouTube</option><option value="other">Other</option></select>
+      </div>
+      <div id="cards" class="cards"></div>
+      <section id="empty" class="empty" hidden>
+        <div class="empty-icon" aria-hidden="true">↗</div>
+        <h3 id="empty-title"></h3><p id="empty-description"></p>
+      </section>
+    </main>
+    <footer class="footer"><span><i></i> Stored on this device</span><div>
+      <button id="export" class="text-button">Export</button><button id="import" class="text-button">Import</button>
+      <input id="import-file" type="file" accept=".json,application/json" hidden>
+    </div></footer>
+  </div>
+  <dialog id="edit-dialog">
+    <form id="edit-form">
+      <h2>Edit checkpoint</h2>
+      <label class="field">Task name<input id="edit-title" maxlength="500" required></label>
+      <label class="field">Note<textarea id="edit-notes" rows="4" maxlength="10000"></textarea></label>
+      <div class="dialog-actions"><button type="button" data-close="edit-dialog">Cancel</button><button class="primary" type="submit">Save changes</button></div>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog">
+    <form id="delete-form">
+      <h2>Delete checkpoint?</h2><p id="delete-title"></p>
+      <div class="dialog-actions"><button type="button" data-close="delete-dialog" autofocus>Cancel</button><button class="danger" type="submit">Delete</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
